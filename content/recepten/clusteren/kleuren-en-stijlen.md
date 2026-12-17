@@ -1,0 +1,40 @@
+---
+titel: Orde in je inspiratie
+---
+
+## Introductie
+
+Breng twintig dingen die je mooi vindt onder in stijlen.
+
+Het thema is **eigen stijl**. Zo vind je woorden voor wat je aanspreekt.
+
+## Ingrediënten
+
+- Een AI-assistent in de browser ([zo gebruik je die](../../handleidingen/ai-assistent.md))
+- Twintig dingen die je mooi vindt (gebouwen, kleding, posters), elk beschreven in een paar woorden
+
+## Aan de slag
+
+1. Schrijf de twintig op, met kleur, vorm en materiaal.
+2. Laat de AI groeperen.
+
+```prompt
+Zoek in deze twintig beschrijvingen groepen met een gedeelde stijl. Geef elke groep een naam
+en drie woorden die de stijl beschrijven. Gebruik alleen wat in mijn beschrijvingen staat.
+
+[jouw twintig beschrijvingen]
+```
+
+3. Maak per stijl een bord met plaatjes of schetsjes.
+
+## Variaties
+
+- Vraag welke groep het meest van de rest afwijkt.
+- Laat de AI een nieuw voorwerp bedenken dat twee stijlen mengt.
+- Vergelijk jouw groepen met die van een medestudent.
+
+## Controle
+
+- [ ] Je herkent de stijlen en kunt ze uitleggen.
+- [ ] Elk ding zit in één groep of is bewust apart gehouden.
+- [ ] Je kunt een eigen naam geven die beter past dan die van de AI.
