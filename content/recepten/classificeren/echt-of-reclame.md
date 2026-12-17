@@ -20,10 +20,14 @@ Het thema is mediawijsheid. Je test of de AI verkapte reclame herkent.
 2. Laat de AI hetzelfde doen.
 
 ```prompt
+Berichten | regels 8
+Weet ik niet | aan: Je mag ook de groep "weet ik niet" gebruiken.
+---
 Deel elk bericht in bij informatie, mening of reclame.
 Noem per bericht de woorden waaraan je dat ziet. Twijfel je, zeg dat dan.
+{{ Weet ik niet }}
 
-[plak hier je acht berichten]
+{{ Berichten }}
 ```
 
 3. Controleer zelf wie de afzender is. Verandert dat je antwoord?

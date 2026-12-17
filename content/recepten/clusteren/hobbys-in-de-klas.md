@@ -19,10 +19,15 @@ Het thema is verbinding. Werk met nummers in plaats van namen.
 2. Vraag de AI om groepen.
 
 ```prompt
-Hieronder staan per nummer drie hobby's. Maak groepen van mensen die iets gemeen hebben.
+Nummers met hobby's | regels 10
+Soort groep | lijst: mensen die iets gemeen hebben, mensen die veel van elkaar kunnen leren
+Kaartje | aan: Teken de groepen ook als Mermaid-diagram.
+---
+Hieronder staan per nummer drie hobby's. Maak groepen van {{ Soort groep }}.
 Zoek ook naar een verrassend verband, niet alleen dezelfde hobby. Iedereen zit in precies één groep.
+{{ Kaartje }}
 
-[jouw lijst]
+{{ Nummers met hobby's }}
 ```
 
 3. Bedenk per groep een activiteit en vraag de groep of die klopt.

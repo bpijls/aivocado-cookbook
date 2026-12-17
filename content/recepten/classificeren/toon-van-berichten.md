@@ -26,10 +26,18 @@ Het thema is goed luisteren. De berichten zijn verzonnen.
 2. Vraag het de AI.
 
 ```prompt
-Deel elk bericht in bij precies één groep: vraag, klacht of compliment.
-Geef per bericht de groep, hoe zeker je bent (laag, midden, hoog) en waarom.
+De berichten | regels 7
+Gemengd | aan: Je mag ook de groep gemengd gebruiken.
+Weet ik niet | aan: Twijfel je te veel, gebruik dan de groep "weet ik niet".
+Zekerheid | aan: Zeg bij elk bericht hoe zeker je bent: laag, midden of hoog.
+---
+Deel elk bericht in bij precies één groep. De groepen zijn vraag, klacht en compliment.
+{{ Gemengd }}
+{{ Weet ik niet }}
+Geef per bericht de groep en waarom.
+{{ Zekerheid }}
 
-[plak hier de zes berichten]
+{{ De berichten }}
 ```
 
 3. Vergelijk. Bespreek vooral de berichten waarbij sarcasme of twee bedoelingen spelen.

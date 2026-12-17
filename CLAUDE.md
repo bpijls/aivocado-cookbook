@@ -48,6 +48,7 @@ scripts/build.js                   read, check, render, write dist/; CATEGORIES 
 src/markdown.js                    renderer copied from Noted (hva/edu-apps/noted)
 src/markdown.css                   its styles, copied from Noted
 src/template.js                    HTML layout, header, footer, cards
+src/scaffold.js                    prompt scaffolds: parse, check, fill (build and browser)
 src/figures.js                     the dot figure of each field (home, recipe header)
 src/styles.css                     colour tokens (light/dark) and site layout
 src/client.js                      copy buttons, Mermaid
@@ -57,6 +58,8 @@ src/client.js                      copy buttons, Mermaid
 
 - Front matter needs `titel`. A recipe's `##` headings are Introductie, Ingrediënten, (extra
   sections), Variaties, Controle; the build fails otherwise.
+- A ```` ```prompt ```` block with a `---` line is a scaffold (syntax in README.md); without it, a plain
+  prompt. `.md` files keep the source. Without JavaScript the choices show in place as `[a / b]`.
 - "Controle" is a self-check for the student.
 - The first paragraph of a page is its summary (cards, meta description, llms.txt).
 - A single newline in Markdown is a line break (as in Noted): one line per paragraph.

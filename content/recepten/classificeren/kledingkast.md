@@ -20,14 +20,19 @@ Het thema is bewust omgaan met spullen. De regels maak jij.
 2. Geef regels en kledingstukken aan de AI.
 
 ```prompt
+Mijn regels | regels 6
+Mijn kledingstukken | regels 10
+Toon | lijst: nuchter, streng, aanmoedigend
+---
 Deel elk kledingstuk in bij houden, ruilen of inleveren. Gebruik alleen mijn regels.
 Past een stuk bij geen regel of bij twee regels, zeg dat dan in plaats van te raden.
+Schrijf in een {{ Toon }}e toon.
 
 Regels:
-[jouw regels]
+{{ Mijn regels }}
 
 Kledingstukken:
-[jouw lijst]
+{{ Mijn kledingstukken }}
 ```
 
 3. Verbeter de regels tot er geen twijfelgevallen meer zijn die je zelf wel kunt beslissen.

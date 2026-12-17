@@ -6,9 +6,10 @@
 //   math            $x$ inline, $$ y=ax+b $$ on one line or as a block
 //   task lists      - [ ] / - [x]
 //   ```mermaid      diagrams, drawn in the browser
-//   ```prompt       a prompt the reader can copy
+//   ```prompt       a prompt the reader can copy; with a --- line, a scaffold (scaffold.js)
 
 import MarkdownIt from 'markdown-it';
+import { canRandomise, defaults, fallback, parseScaffold } from './scaffold.js';
 
 // → { front: the YAML lines or null, body }
 export function splitFrontMatter(text) {
@@ -180,6 +181,49 @@ function math(md) {
 // A link to another page's Markdown file goes to that page (the .md files stay readable as they are).
 export const pageHref = (href) => (/^(?![a-z][a-z0-9+.-]*:|\/\/)[^#?]+\.md(?=$|#|\?)/i.test(href) ? href.replace(/\.md(?=$|#|\?)/i, '.html') : href);
 
+// The controls of one scaffold, with their starting values. Hidden until client.js takes over.
+function controls(fields, id, esc) {
+  const values = defaults(fields);
+  return fields
+    .map((f, i) => {
+      const at = `${id}-${i}`;
+      const name = esc(f.name);
+      const label = `<label for="${at}">${name}</label>`;
+      const data = `id="${at}" data-name="${name}"`;
+      switch (f.kind) {
+        case 'lines':
+          return `<div class="field wide">${label}<textarea ${data} rows="${f.rows}"></textarea></div>`;
+        case 'list':
+          return `<div class="field">${label}<select ${data}>${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>`;
+        case 'slider':
+          return `<div class="field">${label}<span class="slider"><input type="range" ${data} min="${f.min}" max="${f.max}" step="${f.step}" value="${values[f.name]}"><output for="${at}">${values[f.name]}</output></span></div>`;
+        case 'multi':
+          return `<fieldset class="field wide"><legend>${name}</legend>${f.options
+            .map((o) => `<label class="choice"><input type="checkbox" data-name="${name}" value="${esc(o)}"> ${esc(o)}</label>`)
+            .join('')}</fieldset>`;
+        case 'switch':
+          return `<div class="field wide"><label class="choice"><input type="checkbox" role="switch" ${data}> <span>${name}<small>${esc(f.sentence)}</small></span></label></div>`;
+        default:
+          return `<div class="field">${label}<input type="text" ${data} autocomplete="off"></div>`;
+      }
+    })
+    .join('\n');
+}
+
+function prompt(source, env, esc) {
+  const button = (kind, text) => `<button type="button" class="${kind}" hidden>${text}</button>`;
+  const scaffold = parseScaffold(source);
+  const code = (text) => `<pre><code>${esc(text)}</code></pre>`;
+  if (!scaffold) return `<figure class="prompt"><figcaption><span>Prompt</span>${button('copy', 'Kopieer')}</figcaption>${code(source.replace(/\n$/, ''))}</figure>\n`;
+  env.scaffolds = (env.scaffolds || 0) + 1;
+  const surprise = canRandomise(scaffold.fields) ? button('surprise', 'Verras me') : '';
+  return `<figure class="prompt scaffold" data-scaffold="${esc(source)}"><figcaption><span>Prompt</span><span class="actions">${surprise}${button('copy', 'Kopieer')}</span></figcaption>
+<div class="fields" hidden>
+${controls(scaffold.fields, `p${env.scaffolds}`, esc)}
+</div>
+${code(fallback(scaffold))}</figure>\n`;
+}
+
 function extras(md) {
   const image = md.renderer.rules.image;
   md.renderer.rules.image = (tokens, idx, opts, env, self) => {
@@ -202,9 +246,8 @@ function extras(md) {
     const lang = t.info.trim().toLowerCase();
     const esc = md.utils.escapeHtml;
     if (lang === 'mermaid') return `<pre class="mermaid">${esc(t.content.trim())}</pre>\n`;
-    // The button stays hidden without JavaScript (client.js shows it).
-    if (lang === 'prompt')
-      return `<figure class="prompt"><figcaption><span>Prompt</span><button type="button" class="copy" hidden>Kopieer</button></figcaption><pre><code>${esc(t.content.replace(/\n$/, ''))}</code></pre></figure>\n`;
+    // Buttons and controls stay hidden without JavaScript (client.js shows them).
+    if (lang === 'prompt') return prompt(t.content, env, esc);
     return fence(tokens, idx, opts, env, self);
   };
 }

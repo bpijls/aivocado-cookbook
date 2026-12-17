@@ -20,8 +20,16 @@ Het thema is thuis in de stad. AI helpt met rijm en ritme. De details haal jij b
 2. Vraag om een tekst.
 
 ```prompt
-Schrijf een liedtekst met twee coupletten en een refrein over [plek].
-Gebruik deze waarnemingen: [jouw lijst].
+Plek
+Wat ik daar waarneem | regels 6
+Vorm | lijst: een lied, een rap, een smartlap, een slaapliedje
+Coupletten | schuif: 1-3
+Nieuwkomer | aan: Schrijf het vanuit iemand die de plek voor het eerst ziet.
+---
+Schrijf een tekst voor {{ Vorm }} met een refrein over {{ Plek }}. Aantal coupletten: {{ Coupletten }}.
+Gebruik deze waarnemingen:
+{{ Wat ik daar waarneem }}
+{{ Nieuwkomer }}
 Vermijd versleten rijmpjes zoals "hart" en "smart". Korte regels.
 ```
 

@@ -27,8 +27,15 @@ Leg elk spel uit in hoogstens vier regels.
 3. Vertel de AI wat er misging.
 
 ```prompt
-We speelden [naam van het spel]. Dit ging mis: [wat er gebeurde].
-Stel twee kleine aanpassingen aan de regels voor en leg uit wat ze oplossen.
+Naam van het spel
+Wat er misging | regels 4
+Aantal aanpassingen | schuif: 1-3
+Stil spelen | aan: Het spel moet ook in een stille trein gespeeld kunnen worden.
+---
+We speelden {{ Naam van het spel }}. Dit ging mis:
+{{ Wat er misging }}
+Stel kleine aanpassingen aan de regels voor en leg uit wat ze oplossen. Aantal: {{ Aantal aanpassingen }}.
+{{ Stil spelen }}
 ```
 
 4. Speel het opnieuw met één aanpassing.

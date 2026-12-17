@@ -31,10 +31,13 @@ Het thema is welkom heten. De vragen zijn verzonnen.
 2. Vraag de AI.
 
 ```prompt
-Groepeer deze vragen van nieuwe studenten op onderwerp. Geef elke groep een naam die een student zou gebruiken.
+De vragen | regels 12
+Groepeer op | lijst: onderwerp, wie het antwoord weet, wanneer je het nodig hebt
+---
+Groepeer deze vragen van nieuwe studenten op {{ Groepeer op }}. Geef elke groep een naam die een student zou gebruiken.
 Zet de groep die in de eerste week het dringendst is bovenaan en leg uit waarom.
 
-[plak hier de twaalf vragen]
+{{ De vragen }}
 ```
 
 3. Schets een welkomstpagina met jouw beste indeling.

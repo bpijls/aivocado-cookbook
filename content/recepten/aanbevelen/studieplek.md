@@ -20,10 +20,16 @@ Het thema is concentratie.
 2. Laat de AI adviseren.
 
 ```prompt
+Mijn lijst met plekken | regels 8
+Aantal vragen | schuif: 1-5
+Reistijd | aan: Houd ook rekening met hoe lang ik onderweg ben. Vraag daarnaar.
+---
 Raad een studieplek aan uit mijn lijst. Vraag eerst wat ik ga doen, hoe lang en met wie.
+Stel hoogstens dit aantal vragen: {{ Aantal vragen }}.
 Geef daarna één plek en een reserveplek, met uitleg. Verzin geen eigenschappen die niet in de lijst staan.
+{{ Reistijd }}
 
-[plak hier je lijst]
+{{ Mijn lijst met plekken }}
 ```
 
 3. Laat je testpersonen de tip een keer echt uitproberen.

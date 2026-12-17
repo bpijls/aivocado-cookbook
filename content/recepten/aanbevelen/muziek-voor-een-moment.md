@@ -20,9 +20,18 @@ Het thema is stemming. Denk aan op de fiets in de regen, vlak voor een presentat
 2. Vraag om nummers.
 
 ```prompt
-Ik zoek muziek voor dit moment: [moment].
-Deze drie passen erbij: [nummers]. Stel vijf andere nummers voor en leg bij elk in één zin uit waarom.
+Moment
+Drie nummers die passen | regels 3
+Sfeer | lijst: rustig, opzwepend, dromerig, dapper
+Aantal nieuwe nummers | schuif: 3-9
+Onbekend | aan: Kies muziek uit een land of tijd die ik waarschijnlijk niet ken.
+---
+Ik zoek muziek voor dit moment: {{ Moment }}. De sfeer die ik wil is {{ Sfeer }}.
+Deze nummers passen erbij:
+{{ Drie nummers die passen }}
+Stel andere nummers voor. Aantal: {{ Aantal nieuwe nummers }}. Leg bij elk in één zin uit waarom.
 Niet alleen de bekendste, en alleen nummers die echt bestaan.
+{{ Onbekend }}
 ```
 
 3. Zoek ze op, luister en houd bij welke je bewaart.

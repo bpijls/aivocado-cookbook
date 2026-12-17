@@ -32,11 +32,18 @@ Aanbevelen betekent uit veel mogelijkheden kiezen wat bij iemand past.
 1. Laat de AI eerst vragen stellen. Je testpersoon geeft de antwoorden.
 
 ```prompt
+De tabel met activiteiten | regels 9
+Aantal vragen | schuif: 2-6
+Aantal tips | schuif: 1-3
+Verrassing | aan: Geef ook één verrassende tip die buiten mijn gewoonte valt.
+---
 Je helpt iemand kiezen wat die met een vrije middag gaat doen.
-Stel eerst vier korte vragen, één tegelijk. Kies daarna twee activiteiten uit mijn lijst en leg bij elk uit waarom die past.
+Stel eerst korte vragen, één tegelijk. Aantal vragen: {{ Aantal vragen }}.
+Kies daarna activiteiten uit mijn lijst en leg bij elk uit waarom die past. Aantal tips: {{ Aantal tips }}.
 Kies alleen uit de lijst.
+{{ Verrassing }}
 
-[plak hier de tabel met activiteiten]
+{{ De tabel met activiteiten }}
 ```
 
 2. Vraag je testpersoon of die dit echt zou doen. Geef elke tip een cijfer van 1 tot 5.

@@ -1,6 +1,8 @@
-// The only JavaScript on the site: the copy buttons, the home page's moving dots and, on pages with
+// The only JavaScript on the site: the copy buttons, prompt scaffolds, the home page's moving dots and, on pages with
 // one, Mermaid diagrams.
 // Every page reads completely without it.
+
+import { defaults, fill, parseScaffold, randomise } from './scaffold.js';
 
 function say(button, text) {
   button.dataset.label ||= button.textContent;
@@ -16,6 +18,53 @@ async function copy(button, write) {
   } catch {
     say(button, 'Kopiëren mislukt');
   }
+}
+
+// Prompt scaffolds: the controls fill in the prompt below them, which is what "Kopieer" takes.
+for (const box of document.querySelectorAll('.prompt.scaffold')) {
+  const scaffold = parseScaffold(box.dataset.scaffold);
+  const form = box.querySelector('.fields');
+  const output = box.querySelector('code');
+  let values = defaults(scaffold.fields);
+  const controls = (name) => [...form.querySelectorAll('[data-name]')].filter((c) => c.dataset.name === name);
+
+  const render = () => {
+    output.textContent = fill(scaffold, values);
+    for (const c of form.querySelectorAll('input[type=range]')) c.nextElementSibling.textContent = c.value;
+  };
+  const read = (name) => {
+    const { kind } = scaffold.fields.find((f) => f.name === name);
+    const all = controls(name);
+    if (kind === 'multi') return all.filter((c) => c.checked).map((c) => c.value);
+    return kind === 'switch' ? all[0].checked : all[0].value;
+  };
+  const write = () => {
+    for (const f of scaffold.fields) {
+      for (const c of controls(f.name)) {
+        if (f.kind === 'multi') c.checked = values[f.name].includes(c.value);
+        else if (f.kind === 'switch') c.checked = values[f.name];
+        else c.value = values[f.name];
+      }
+    }
+  };
+
+  form.addEventListener('input', (e) => {
+    values[e.target.dataset.name] = read(e.target.dataset.name);
+    render();
+  });
+  const surprise = box.querySelector('.surprise');
+  if (surprise) {
+    surprise.hidden = false;
+    surprise.addEventListener('click', () => {
+      values = randomise(scaffold.fields, values);
+      write();
+      render();
+    });
+  }
+  // A browser may restore what was typed before a reload.
+  for (const f of scaffold.fields) values[f.name] = read(f.name);
+  form.hidden = false;
+  render();
 }
 
 for (const button of document.querySelectorAll('.prompt .copy')) {

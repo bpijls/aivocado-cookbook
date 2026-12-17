@@ -19,28 +19,42 @@ AI is snel in veel ideeën bedenken. Jij bent degene die kiest wat klopt.
 
 ## Aan de slag
 
-1. Vraag om ideeën. Vul zelf de plek en de mensen in.
+1. Vraag om ideeën. Vul de plek en de mensen in.
 
 ```prompt
-Ik wil mensen bij elkaar brengen op [plek]. De mensen die daar komen zijn [wie].
-Bedenk tien kleine evenementen die weinig geld kosten. Geef bij elk idee een naam en één zin uitleg.
-Zet er ook twee vreemde ideeën tussen.
+Plek
+Wie komen daar
+Aantal ideeën | schuif: 5-15
+Vreemde ideeën | aan: Zet er ook twee vreemde ideeën tussen.
+---
+Ik wil mensen bij elkaar brengen op deze plek: {{ Plek }}. Hier komen: {{ Wie komen daar }}.
+Bedenk kleine evenementen die weinig geld kosten. Aantal: {{ Aantal ideeën }}. Geef bij elk idee een naam en één zin uitleg.
+{{ Vreemde ideeën }}
 ```
 
 2. Kies er één. Combineren mag.
 3. Laat de tekst maken.
 
 ```prompt
-Schrijf de tekst voor een affiche over [jouw evenement].
-Gebruik hoogstens 25 woorden: een titel, wanneer, waar en één zin die nieuwsgierig maakt.
-Geef drie versies met elk een andere toon.
+Mijn evenement
+Voor wie | lijst: de hele buurt, kinderen, ouderen, studenten
+Toon | meerdere: vrolijk, rustig, plechtig, grappig
+Aantal woorden | schuif: 15-40, 5
+---
+Schrijf de tekst voor een affiche over {{ Mijn evenement }}. Het is bedoeld voor {{ Voor wie }}.
+Gebruik hoogstens dit aantal woorden: {{ Aantal woorden }}. Noem een titel, wanneer, waar en één zin die nieuwsgierig maakt.
+Toon: {{ Toon }}
+Geef drie versies die van elkaar verschillen.
 ```
 
 4. Laat een beeld maken. Kan jouw assistent geen afbeeldingen maken, vraag dan om een beschrijving en teken het zelf.
 
 ```prompt
-Maak een afbeelding voor een affiche over [jouw evenement].
-Stijl: [bijvoorbeeld: uitgeknipt papier, felle kleuren]. Laat ruimte vrij voor de tekst. Zet geen letters in het beeld.
+Mijn evenement
+Stijl | lijst: uitgeknipt papier met felle kleuren, waterverf, een oude zeefdruk, een vrolijke strip, een foto bij avondlicht
+---
+Maak een afbeelding voor een affiche over {{ Mijn evenement }}.
+Stijl: {{ Stijl }}. Laat ruimte vrij voor de tekst. Zet geen letters in het beeld.
 ```
 
 5. Zet tekst en beeld samen in een programma dat je al kent, of op papier.

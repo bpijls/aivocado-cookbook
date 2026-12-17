@@ -19,10 +19,14 @@ Het thema is terugkijken.
 2. Laat de AI groeperen.
 
 ```prompt
+Twintig foto's in zinnen | regels 10
+Groepeer op | lijst: wat erop te zien is, kleur, plek, gevoel
+---
 Dit zijn korte beschrijvingen van mijn foto's. Zoek groepen die bij elkaar horen en geef ze een naam.
+Groepeer op {{ Groepeer op }}.
 Kies zelf het aantal. Noem ook wat buiten elke groep valt.
 
-[jouw twintig zinnen]
+{{ Twintig foto's in zinnen }}
 ```
 
 3. Herken je jezelf erin? Maak een collage per groep.

@@ -25,9 +25,18 @@ Noem vijf cadeaus onder de 10 euro.
 2. Vraag nu met informatie.
 
 ```prompt
-Noem vijf cadeaus onder de 10 euro voor iemand die [vijf dingen].
-Minstens twee moeten iets zijn dat je zelf kunt maken of doen.
-Leg bij elk uit aan welk van de vijf dingen het past.
+Vijf dingen over deze persoon | regels 5
+Heeft al of wil niet
+Aantal ideeën | schuif: 3-10
+Zonder spullen | aan: Kies alleen cadeaus zonder spullen, zoals iets doen of meegeven.
+---
+Geef cadeau-ideeën onder de 10 euro. Aantal: {{ Aantal ideeën }}.
+Ze zijn voor iemand die je zo kunt omschrijven:
+{{ Vijf dingen over deze persoon }}
+Dit heeft de persoon al of wil die niet: {{ Heeft al of wil niet }}
+Minstens twee ideeën moet ik zelf kunnen maken of doen.
+Leg bij elk uit bij welke eigenschap het past.
+{{ Zonder spullen }}
 ```
 
 3. Vergelijk de twee lijsten.

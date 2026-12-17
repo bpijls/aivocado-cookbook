@@ -20,8 +20,15 @@ Het thema is herinneringen. AI schrijft mee. Jij weet wat het voorwerp echt heef
 2. Laat de AI een eerste versie maken.
 
 ```prompt
-Schrijf een verhaal van ongeveer 150 woorden, verteld door een [voorwerp] in de ik-vorm.
-Dit weet ik erover: [jouw vijf dingen].
+Voorwerp
+Vijf dingen die ik erover weet | regels 5
+Vorm | lijst: verhaal, gedicht, nieuwsbericht, appgesprek
+Aantal woorden | schuif: 50-250, 50
+---
+Schrijf een {{ Vorm }} van ongeveer dit aantal woorden: {{ Aantal woorden }}.
+De verteller is dit voorwerp, in de ik-vorm: {{ Voorwerp }}
+Dit weet ik erover:
+{{ Vijf dingen die ik erover weet }}
 Verzin geen grote gebeurtenissen. Houd het klein en precies.
 ```
 

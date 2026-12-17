@@ -19,10 +19,16 @@ Het thema is eigen stijl.
 2. Laat de AI groeperen.
 
 ```prompt
-Zoek in deze twintig beschrijvingen groepen met een gedeelde stijl. Geef elke groep een naam
-en drie woorden die de stijl beschrijven. Gebruik alleen wat in mijn beschrijvingen staat.
+Mijn twintig beschrijvingen | regels 10
+Woorden per stijl | schuif: 1-6
+Mengvorm | aan: Bedenk daarna een nieuw voorwerp dat twee van de stijlen mengt.
+---
+Zoek in deze beschrijvingen groepen met een gedeelde stijl. Geef elke groep een naam
+en woorden die de stijl beschrijven. Aantal woorden per stijl: {{ Woorden per stijl }}.
+Gebruik alleen wat in mijn beschrijvingen staat.
+{{ Mengvorm }}
 
-[jouw twintig beschrijvingen]
+{{ Mijn twintig beschrijvingen }}
 ```
 
 3. Maak per stijl een bord met plaatjes of schetsjes.

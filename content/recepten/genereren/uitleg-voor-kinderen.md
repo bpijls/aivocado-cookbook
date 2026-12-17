@@ -19,9 +19,17 @@ Het thema is begrijpelijk maken. Een uitleg kan lekker lezen en toch fout zijn. 
 1. Vraag om een uitleg in vier stappen.
 
 ```prompt
-Leg aan een kind van acht uit: [vraag].
-Gebruik vier stappen met elk hoogstens twee zinnen en één voorbeeld uit het dagelijks leven.
+Mijn vraag
+Voor wie | lijst: een kind van acht, een kind van twaalf, iemand van tachtig
+Aantal stappen | schuif: 3-6
+Zonder vergelijkingen | aan: Gebruik geen vergelijkingen.
+Doorvragen | aan: Schrijf het als gesprek waarin de luisteraar doorvraagt.
+---
+Geef een uitleg voor {{ Voor wie }} op deze vraag: {{ Mijn vraag }}
+Gebruik stappen met elk hoogstens twee zinnen en een voorbeeld uit het dagelijks leven. Aantal stappen: {{ Aantal stappen }}.
 Beschrijf bij elke stap een eenvoudige tekening.
+{{ Zonder vergelijkingen }}
+{{ Doorvragen }}
 Zeg erbij wat je voor de eenvoud hebt weggelaten.
 ```
 

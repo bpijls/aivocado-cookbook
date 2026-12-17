@@ -20,9 +20,14 @@ Het thema is op tijd komen. Je gebruikt je eigen metingen.
 3. Vraag het de AI.
 
 ```prompt
+Mijn metingen | regels 6
+Dag | lijst: maandag, dinsdag, woensdag, donderdag, vrijdag
+Vertrektijd
+Weer | lijst: droog, regen, harde wind, sneeuw
+---
 Dit zijn vijf reizen van mij (dag, vertrektijd, weer, minuten):
-[jouw metingen]
-Voorspel de reistijd voor: [dag, vertrektijd, weer].
+{{ Mijn metingen }}
+Voorspel de reistijd voor {{ Dag }}, vertrek om {{ Vertrektijd }}, weer: {{ Weer }}.
 Geef een getal en een marge, en zeg hoe betrouwbaar dit is met zo weinig metingen.
 ```
 

@@ -39,11 +39,15 @@ Clusteren betekent dingen die op elkaar lijken bij elkaar zetten zonder dat je d
 2. Laat de AI hetzelfde doen.
 
 ```prompt
-Hieronder staan ideeën van buurtbewoners voor een park. Zet ideeën die bij elkaar passen in een groep.
-Kies zelf hoeveel groepen nodig zijn, geef elke groep een korte naam en leg uit wat de ideeën gemeen hebben.
+De ideeën | regels 10
+Groepeer op | lijst: wat bij elkaar past, wat het kost, wie er blij van wordt
+Aantal groepen | lijst: dat bepaal jij zelf, twee, vier, zes
+---
+Hieronder staan ideeën van buurtbewoners voor een park. Zet ze in groepen op basis van {{ Groepeer op }}.
+Aantal groepen: {{ Aantal groepen }}. Geef elke groep een korte naam en leg uit wat de ideeën gemeen hebben.
 Noem ook de ideeën die nergens goed bij passen.
 
-[plak hier de zestien ideeën]
+{{ De ideeën }}
 ```
 
 3. Leg jouw groepen naast die van de AI. Waar verschillen ze, en waarom?

@@ -21,9 +21,14 @@ Het thema is taal. Ook een taalmodel voorspelt steeds wat er volgt.
 3. Vraag het de AI.
 
 ```prompt
-Geef bij elke halve zin de drie woorden die het vaakst zouden volgen, met een geschat percentage.
+Mijn vijf halve zinnen | regels 5
+Aantal woorden | schuif: 1-5
+Verrassend | aan: Geef ook het minst voorspelbare woord dat nog klopt.
+---
+Geef bij elke halve zin de woorden die het vaakst zouden volgen, met een geschat percentage. Aantal woorden per zin: {{ Aantal woorden }}.
+{{ Verrassend }}
 
-[jouw vijf halve zinnen]
+{{ Mijn vijf halve zinnen }}
 ```
 
 4. Vergelijk. Bij welke zin was iedereen het eens?

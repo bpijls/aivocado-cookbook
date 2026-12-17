@@ -20,7 +20,12 @@ Het thema is aannames over mensen. Let vooral op het verschil tussen verwachting
 2. Vraag de AI.
 
 ```prompt
-Ik vraag aan [aantal] studenten in [stad of omgeving]: [vraag met drie antwoorden].
+Aantal studenten | schuif: 10-60, 5
+Stad of omgeving
+Vraag met drie antwoorden
+---
+Ik stel een vraag aan studenten in {{ Stad of omgeving }}. Aantal studenten: {{ Aantal studenten }}.
+De vraag: {{ Vraag met drie antwoorden }}
 Voorspel hoeveel elk antwoord krijgt. Leg uit welke aannames je doet en waarom die fout kunnen zijn.
 ```
 

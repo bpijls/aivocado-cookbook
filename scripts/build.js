@@ -8,6 +8,7 @@ import katex from 'katex';
 import { parse as parseYaml } from 'yaml';
 import { createMd, splitFrontMatter } from '../src/markdown.js';
 import { figure } from '../src/figures.js';
+import { parseScaffold } from '../src/scaffold.js';
 import { copyPage, esc, page, titles } from '../src/template.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +71,14 @@ function readPage(file) {
     fail(`front matter is not valid YAML: ${e.message}`);
   }
   if (!data?.titel) fail('no "titel" in the front matter');
+  for (const token of md.parse(body, {})) {
+    if (token.type !== 'fence' || token.info.trim().toLowerCase() !== 'prompt') continue;
+    try {
+      parseScaffold(token.content);
+    } catch (e) {
+      fail(e.message);
+    }
+  }
   return { file, slug: path.basename(file, '.md'), title: String(data.titel), order: data.volgorde ?? 999, body: body.trim(), summary: summary(body), fail };
 }
 
@@ -230,6 +239,8 @@ ${titles(manuals.map((m) => ({ ...m, href: `${m.slug}.html` })), 2)}
 
 Elk recept heeft de onderdelen Introductie, Ingrediënten, Variaties en Controle. Alle tekst in één bestand: ${url('llms-full.txt')}
 
+Een \`\`\`prompt-blok met een regel --- is een invulprompt: boven die regel staan de keuzes (naam | soort: opties), eronder de prompt met {{ naam }} op de plek van elke keuze.
+
 ## Handleidingen (werkomgeving inrichten, geen recepten)
 
 ${mdList(manuals, url('handleidingen/'))}
@@ -242,7 +253,7 @@ ${recipeSections('## Recepten:', (c) => url(`recepten/${c.id}/`))}
   // Assets (the fonts are served from the site itself: no requests to other servers)
   const assets = path.join(outDir, 'assets');
   mkdirSync(assets, { recursive: true });
-  for (const f of ['client.js', 'styles.css', 'markdown.css', 'icon.svg']) cpSync(path.join(ROOT, 'src', f), path.join(assets, f));
+  for (const f of ['client.js', 'scaffold.js', 'styles.css', 'markdown.css', 'icon.svg']) cpSync(path.join(ROOT, 'src', f), path.join(assets, f));
   mkdirSync(path.join(assets, 'fonts'), { recursive: true });
   for (const family of ['bricolage-grotesque', 'atkinson-hyperlegible-next']) {
     const files = path.join(path.dirname(require.resolve(`@fontsource-variable/${family}/package.json`)), 'files');

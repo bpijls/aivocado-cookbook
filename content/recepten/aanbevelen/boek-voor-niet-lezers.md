@@ -20,8 +20,15 @@ Het thema is verhalen. AI verzint soms titels die niet bestaan. Controleer daaro
 2. Vraag om tips.
 
 ```prompt
-Iemand leest bijna nooit, maar houdt van [drie voorbeelden].
-Raad drie korte boeken aan die echt bestaan, met schrijver, ongeveer het aantal bladzijden en waarom het past.
+Houdt van
+Soort boek | lijst: boek, luisterboek, strip
+Aantal tips | schuif: 1-5
+Tegentip | aan: Noem ook één boek dat juist niet past, en leg uit waarom.
+---
+Iemand leest bijna nooit, maar houdt van {{ Houdt van }}.
+Raad korte titels aan in deze vorm: {{ Soort boek }}. Geef er {{ Aantal tips }}.
+Ze moeten echt bestaan. Noem de maker, ongeveer de lengte en waarom het past.
+{{ Tegentip }}
 Zeg het als je niet zeker weet of een titel bestaat.
 ```
 
