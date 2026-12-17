@@ -146,10 +146,16 @@ button:hover { background: var(--field); color: var(--on-field); }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; align-content: start; }
 .grid a { display: flex; flex-direction: column; aspect-ratio: 3 / 2; height: 100%; width: 100%; overflow: hidden; padding: 14px 16px; color: var(--fg); text-decoration: none; background: var(--bg); border: 2px solid var(--field); border-radius: 16px; }
 .grid h4 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; }
+/* Logo and description share the space under the title: one shows at a time. */
+.grid .under { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.grid .under > * { grid-area: 1 / 1; min-height: 0; }
+.grid .figure { width: 100%; height: 100%; }
 .grid p { margin: 0; font-size: .9rem; line-height: 1.4; color: var(--fg-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; opacity: 0; }
 .grid a:hover, .grid a:focus-visible, .grid li.open a { background: var(--accent-soft); box-shadow: 0 8px 18px rgb(28 26 58 / .16); transform: translateY(-4px); }
 .grid a:hover p, .grid a:focus-visible p, .grid li.open p { opacity: 1; }
+.grid a:hover .figure, .grid a:focus-visible .figure, .grid li.open .figure { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .grid a { transition: transform .18s, box-shadow .18s, background-color .18s; }
-  .grid p { transition: opacity .18s; }
+  .grid p, .grid .figure { transition: opacity .18s; }
 }
+.grid .under > p { align-self: start; }

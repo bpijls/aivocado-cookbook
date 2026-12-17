@@ -46,6 +46,7 @@ export const copyPage = (markdownHref) => `<p class="page-tools">
 export const titles = (items, h) =>
   `<ul class="titles">\n${items.map((i) => `<li><a href="${i.href}"><h${h}>${esc(i.title)}</h${h}><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;
 
-// A field's recipes as landscape cards: the title, and the description on hover. client.js shuffles them.
-export const grid = (items) =>
-  `<ul class="grid">\n${items.map((i) => `<li><a href="${i.href}"><h4>${esc(i.title)}</h4><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;
+// A field's recipes as landscape cards: title and `logo`, and on hover the description where the logo
+// was. client.js shuffles them.
+export const grid = (items, logo) =>
+  `<ul class="grid">\n${items.map((i) => `<li><a href="${i.href}"><h4>${esc(i.title)}</h4><span class="under">${logo}<p>${esc(i.summary)}</p></span></a></li>`).join('\n')}\n</ul>`;

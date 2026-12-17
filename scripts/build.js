@@ -205,7 +205,7 @@ ${figure(c.id)}
 <h3>${c.name}</h3>
 <p>${c.text}</p>
 </div>
-${c.recipes.length ? grid(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` }))) : '<p class="empty">Nog geen recepten.</p>'}
+${c.recipes.length ? grid(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` })), figure(c.id)) : '<p class="empty">Nog geen recepten.</p>'}
 </section>`,
   )
   .join('\n')}
