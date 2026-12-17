@@ -1,6 +1,6 @@
 # Cookbook
 
-**<https://bpijls.github.io/aivocado-cookbook/>**
+**<https://ai.vocado.nl/>**
 
 Recepten om met AI dingen te maken en te testen, voor de minor *AI Voor Creatieve Denkers en
 Ontwerpers*. Een statische site, ook leesbaar voor AI-assistenten (`llms.txt`).

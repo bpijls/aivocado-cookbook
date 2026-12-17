@@ -10,7 +10,7 @@ manuals ("handleidingen") for setting up their working environment, which are no
 content/*.md → scripts/build.js (checks + markdown-it) → dist/ (html, raw .md, llms.txt) → GitHub Pages
 ```
 
-Live: <https://bpijls.github.io/aivocado-cookbook/> (public repo `bpijls/aivocado-cookbook`; a push to `main` publishes).
+Live: <https://ai.vocado.nl/> (public repo `bpijls/aivocado-cookbook`; a push to `main` publishes).
 
 No backend and no framework, so it does not use the docker/FastAPI/React template.
 
@@ -63,6 +63,6 @@ src/client.js                      copy buttons, Mermaid
 - "Controle" is a self-check for the student.
 - The first paragraph of a page is its summary (cards, meta description, llms.txt).
 - A single newline in Markdown is a line break (as in Noted): one line per paragraph.
-- All links in the output are relative: Pages serves the site under `/<repo>/`.
+- All links in the output are relative, so the site also works under `/<repo>/`. The custom domain `ai.vocado.nl` is set in the repo's Pages settings; DNS is a CNAME to `bpijls.github.io.` at TransIP.
 - Every page must read completely without JavaScript; raw HTML in Markdown stays off.
 - Keep checklists tight (no blank lines between items), or the box loses its hanging indent.
