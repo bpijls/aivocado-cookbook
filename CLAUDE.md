@@ -10,6 +10,8 @@ manuals ("handleidingen") for setting up their working environment, which are no
 content/*.md → scripts/build.js (checks + markdown-it) → dist/ (html, raw .md, llms.txt) → GitHub Pages
 ```
 
+Live: <https://bpijls.github.io/aivocado-cookbook/> (public repo `bpijls/aivocado-cookbook`; a push to `main` publishes).
+
 No backend and no framework, so it does not use the docker/FastAPI/React template.
 
 ## Language rule
