@@ -59,3 +59,4 @@ src/client.js                      copy buttons, Mermaid
 - A single newline in Markdown is a line break (as in Noted): one line per paragraph.
 - All links in the output are relative: Pages serves the site under `/<repo>/`.
 - Every page must read completely without JavaScript; raw HTML in Markdown stays off.
+- Keep checklists tight (no blank lines between items), or the box loses its hanging indent.

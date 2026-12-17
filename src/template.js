@@ -43,5 +43,5 @@ export const copyPage = (markdownHref) => `<p class="page-tools">
 <a href="${markdownHref}">Bekijk als Markdown</a>
 </p>`;
 
-export const cards = (items) =>
-  `<ul class="cards">\n${items.map((i) => `<li><a href="${i.href}"><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;
+export const cards = (items, h) =>
+  `<ul class="cards">\n${items.map((i) => `<li><a href="${i.href}"><h${h}>${esc(i.title)}</h${h}><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;

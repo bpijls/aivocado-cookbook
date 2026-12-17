@@ -46,7 +46,7 @@ footer.site { border-top: 1px solid var(--border); color: var(--fg-muted); font-
 .cards { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .cards a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }
 .cards a:hover { border-color: var(--accent); }
-.cards h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
+.cards :is(h2, h4) { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
 .cards p { margin: 0; font-size: .92rem; color: var(--fg-muted); }
 .empty { color: var(--fg-muted); font-style: italic; }
 

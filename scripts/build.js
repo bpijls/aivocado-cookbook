@@ -178,7 +178,7 @@ ${categories
     (c) => `<section class="category" id="${c.id}">
 <h3>${c.name}</h3>
 <p>${c.text}</p>
-${c.recipes.length ? cards(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` }))) : '<p class="empty">Nog geen recepten.</p>'}
+${c.recipes.length ? cards(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` })), 4) : '<p class="empty">Nog geen recepten.</p>'}
 </section>`,
   )
   .join('\n')}
@@ -197,7 +197,7 @@ ${c.recipes.length ? cards(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}
       markdownHref: 'index.md',
       content: `<h1>Handleidingen</h1>
 <p>${manualsIntro}</p>
-${cards(manuals.map((m) => ({ ...m, href: `${m.slug}.html` })))}`,
+${cards(manuals.map((m) => ({ ...m, href: `${m.slug}.html` })), 2)}`,
     }),
   );
   write('handleidingen/index.md', `# Handleidingen\n\n${manualsIntro}\n\n${mdList(manuals, '')}\n`);
