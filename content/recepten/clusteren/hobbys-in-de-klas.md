@@ -6,7 +6,7 @@ titel: Wie zoekt wie in de klas?
 
 Groepeer hobby's en ontdek onverwachte verbanden.
 
-Het thema is **verbinding**. Werk met nummers in plaats van namen.
+Het thema is verbinding. Werk met nummers in plaats van namen.
 
 ## Ingrediënten
 

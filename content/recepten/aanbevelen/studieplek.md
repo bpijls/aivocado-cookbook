@@ -6,12 +6,12 @@ titel: Waar kan ik het beste studeren?
 
 Maak een adviseur die een studieplek voorstelt die bij iemands dag past.
 
-Het thema is **concentratie**. Een goede tip hangt af van wat iemand nu nodig heeft.
+Het thema is concentratie.
 
 ## Ingrediënten
 
 - Een AI-assistent in de browser ([zo gebruik je die](../../handleidingen/ai-assistent.md))
-- Een lijst van vijf tot acht plekken die je kent, met per plek: geluid, stopcontacten, openingstijden en of je er mag praten
+- Een lijst van vijf tot acht plekken die je kent. Noteer per plek het geluid, stopcontacten, openingstijden en of je er mag praten
 - Twee testpersonen
 
 ## Aan de slag

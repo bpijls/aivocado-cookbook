@@ -6,7 +6,7 @@ titel: Wat kiest de groep?
 
 Voorspel de uitslag van een kleine peiling voordat je hem houdt.
 
-Het thema is **aannames over mensen**. Het verschil tussen verwachting en uitslag is het interessantst.
+Het thema is aannames over mensen. Let vooral op het verschil tussen verwachting en uitslag.
 
 ## Ingrediënten
 

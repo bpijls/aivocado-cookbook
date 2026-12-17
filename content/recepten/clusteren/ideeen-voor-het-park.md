@@ -6,9 +6,9 @@ titel: Orde in de ideeën voor een park
 
 Buurtbewoners mochten roepen wat ze in een nieuw park willen. Het resultaat is een rommelige lijst. Laat AI er groepen in zoeken en maak daar een overzicht van.
 
-Het thema is **de stad samen inrichten**.
+Het thema is de stad samen inrichten.
 
-Clusteren betekent: dingen die op elkaar lijken bij elkaar zetten, **zonder** dat je de groepen vooraf kiest.
+Clusteren betekent dingen die op elkaar lijken bij elkaar zetten zonder dat je de groepen vooraf kiest.
 
 ## Ingrediënten
 
@@ -52,7 +52,7 @@ Noem ook de ideeën die nergens goed bij passen.
 ## Variaties
 
 - Vraag de AI om precies twee groepen, en daarna om precies zes. Wat gaat er verloren?
-- Vraag om te groeperen op iets anders: wat het kost, of wie er blij van wordt.
+- Vraag om te groeperen op iets anders, zoals wat het kost of wie er blij van wordt.
 - Verzamel echte ideeën van medestudenten over jullie eigen gebouw en groepeer die.
 
 ## Controle

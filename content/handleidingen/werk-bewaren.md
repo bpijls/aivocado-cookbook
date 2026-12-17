@@ -3,7 +3,7 @@ titel: Je werk bewaren
 volgorde: 2
 ---
 
-Bewaar niet alleen wat je maakte, maar ook hoe je het maakte. Dan kun je het later herhalen, verbeteren en aan anderen laten zien.
+Bewaar wat je maakte en hoe je het maakte. Dan kun je het later herhalen, verbeteren en aan anderen laten zien.
 
 !!! warning "Nog in te vullen"
     Waar je werk voor de minor inlevert of deelt, staat nog niet vast.

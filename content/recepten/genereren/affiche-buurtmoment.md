@@ -6,7 +6,7 @@ titel: Een affiche dat de buurt bij elkaar brengt
 
 Verzin een klein evenement waar buren elkaar ontmoeten, en laat AI helpen met de naam, de tekst en het beeld voor een affiche.
 
-Het thema is **samenkomen**.
+Het thema is samenkomen.
 
 AI is snel in veel ideeën bedenken. Jij bent degene die kiest wat klopt.
 

@@ -4,9 +4,9 @@ titel: Raad het volgende woord
 
 ## Introductie
 
-Speel tegen AI: wie voorspelt beter hoe een zin verdergaat?
+Speel tegen AI. Wie voorspelt beter hoe een zin verdergaat?
 
-Het thema is **taal**. Zo ervaar je iets van hoe taalmodellen werken.
+Het thema is taal. Ook een taalmodel voorspelt steeds wat er volgt.
 
 ## Ingrediënten
 

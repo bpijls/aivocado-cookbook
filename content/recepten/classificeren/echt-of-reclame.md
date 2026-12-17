@@ -6,7 +6,7 @@ titel: Informatie, mening of reclame?
 
 Maak een hulpje dat zegt wat voor soort bericht je voor je hebt.
 
-Het thema is **mediawijsheid**. Je test of de AI verkapte reclame herkent.
+Het thema is mediawijsheid. Je test of de AI verkapte reclame herkent.
 
 ## Ingrediënten
 
@@ -38,4 +38,4 @@ Noem per bericht de woorden waaraan je dat ziet. Twijfel je, zeg dat dan.
 
 - [ ] Van elk bericht heb je de afzender opgezocht.
 - [ ] Je hebt minstens één bericht gevonden dat in twee groepen past.
-- [ ] Je vertrouwt niet alleen op de genoemde woorden: je kunt zelf uitleggen waarom.
+- [ ] Je kunt zelf uitleggen waarom een bericht in die groep hoort.

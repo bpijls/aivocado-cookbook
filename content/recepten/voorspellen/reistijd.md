@@ -6,7 +6,7 @@ titel: Hoe lang duurt je reis morgen?
 
 Houd je reistijd bij en laat jezelf en AI de volgende reis voorspellen.
 
-Het thema is **op tijd komen**. Je gebruikt je eigen metingen.
+Het thema is op tijd komen. Je gebruikt je eigen metingen.
 
 ## Ingrediënten
 
@@ -32,7 +32,7 @@ Geef een getal en een marge, en zeg hoe betrouwbaar dit is met zo weinig metinge
 
 - Meet nog een week en kijk of de voorspelling beter wordt.
 - Laat het weer weg. Maakt dat uit?
-- Bereken het gemiddelde zelf: doet de AI het beter?
+- Bereken het gemiddelde zelf. Doet de AI het beter?
 
 ## Controle
 

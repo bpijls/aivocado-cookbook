@@ -6,7 +6,7 @@ titel: Waar loopt iedereen tegenaan?
 
 Breng een stapel losse vragen van nieuwe studenten op orde.
 
-Het thema is **welkom heten**. De vragen zijn verzonnen.
+Het thema is welkom heten. De vragen zijn verzonnen.
 
 ## Ingrediënten
 

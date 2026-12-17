@@ -6,7 +6,7 @@ titel: Leg iets moeilijks uit aan een kind
 
 Maak een uitleg met plaatjes die een kind van acht begrijpt.
 
-Het thema is **begrijpelijk maken**. Een uitleg kan lekker lezen en toch fout zijn: dat ga je controleren.
+Het thema is begrijpelijk maken. Een uitleg kan lekker lezen en toch fout zijn. Dat ga je controleren.
 
 ## Ingrediënten
 

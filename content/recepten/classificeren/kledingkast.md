@@ -6,7 +6,7 @@ titel: Sorteer een kledingkast
 
 Wat houd je, wat ruil je en wat gaat weg? Laat AI meedenken volgens jouw regels.
 
-Het thema is **bewust omgaan met spullen**. De regels maak jij.
+Het thema is bewust omgaan met spullen. De regels maak jij.
 
 ## Ingrediënten
 

@@ -6,9 +6,9 @@ titel: Een afvalwijzer voor lastige dingen
 
 Waar gooi je een pizzadoos met kaasresten in? Maak een afvalwijzer die dingen indeelt in bakken, en ontdek waar hij de fout in gaat.
 
-Het thema is **duurzaamheid**.
+Het thema is duurzaamheid.
 
-Classificeren betekent: iets in een groep stoppen die je vooraf hebt gekozen.
+Classificeren betekent iets in een groep stoppen die je vooraf hebt gekozen.
 
 ## Ingrediënten
 
@@ -48,12 +48,12 @@ Geef een tabel met: het ding, de groep, hoe zeker je bent (laag, midden, hoog) e
 ```
 
 3. Kijk na met de regels van je gemeente. Tel hoeveel de AI goed had, en hoeveel jij.
-4. Verbeter de opdracht: voeg de regels toe waar het misging en probeer opnieuw.
+4. Verbeter de opdracht. Voeg regels toe voor wat misging en probeer opnieuw.
 
 ## Variaties
 
 - Gebruik foto's van echte dingen in plaats van namen (als jouw assistent foto's kan lezen).
-- Verzin andere groepen voor iets anders: berichten indelen in *vraag*, *klacht* of *compliment*.
+- Verzin andere groepen voor iets anders, bijvoorbeeld om berichten in te delen in *vraag*, *klacht* of *compliment*.
 - Voeg een groep **weet ik niet** toe. Wanneer gebruikt de AI die?
 - Bedenk een ding waarmee je de afvalwijzer in de war brengt.
 
@@ -61,5 +61,5 @@ Geef een tabel met: het ding, de groep, hoe zeker je bent (laag, midden, hoog) e
 
 - [ ] Je hebt elk antwoord nagekeken met een bron die niet de AI is.
 - [ ] Je weet bij welke dingen het misging en kunt raden waarom.
-- [ ] Na je verbetering heb je ook nieuwe dingen getest, niet alleen dezelfde acht.
+- [ ] Na je verbetering heb je ook nieuwe dingen getest.
 - [ ] Een antwoord met "hoog" zeker was ook echt goed. Zo niet: wat betekent dat voor iemand die erop vertrouwt?

@@ -4,9 +4,9 @@ titel: Laat een oud voorwerp vertellen
 
 ## Introductie
 
-Een sleutel, een beker of een versleten tas: laat het zijn eigen verhaal vertellen.
+Een sleutel, een beker of een versleten tas. Laat zo'n voorwerp zijn eigen verhaal vertellen.
 
-Het thema is **herinneringen**. AI schrijft mee, jij weet wat het voorwerp echt heeft meegemaakt.
+Het thema is herinneringen. AI schrijft mee. Jij weet wat het voorwerp echt heeft meegemaakt.
 
 ## Ingrediënten
 
@@ -16,7 +16,7 @@ Het thema is **herinneringen**. AI schrijft mee, jij weet wat het voorwerp echt 
 
 ## Aan de slag
 
-1. Schrijf vijf dingen over het voorwerp op: hoe het eruitziet, waar het ligt, wat erop te zien is.
+1. Schrijf vijf dingen over het voorwerp op, zoals hoe het eruitziet, waar het ligt, wat erop te zien is.
 2. Laat de AI een eerste versie maken.
 
 ```prompt

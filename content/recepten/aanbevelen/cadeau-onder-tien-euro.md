@@ -6,7 +6,7 @@ titel: Een cadeau onder de tien euro
 
 Laat AI cadeau-ideeën geven voor iemand die je beschrijft zonder naam.
 
-Het thema is **aandacht geven**. Een goed cadeau hoeft niet duur te zijn.
+Het thema is aandacht geven.
 
 ## Ingrediënten
 

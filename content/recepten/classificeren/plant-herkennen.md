@@ -6,7 +6,7 @@ titel: Welke plant is dit?
 
 Test of AI planten uit je omgeving goed kan herkennen aan een foto.
 
-Het thema is **natuur dichtbij**. Eet nooit iets op basis van wat de AI zegt.
+Het thema is natuur dichtbij. Eet nooit iets op basis van wat de AI zegt.
 
 ## Ingrediënten
 

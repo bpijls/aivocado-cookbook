@@ -6,7 +6,7 @@ titel: Een liedtekst over jouw straat
 
 Maak een korte liedtekst over een plek die je goed kent.
 
-Het thema is **thuis in de stad**. AI helpt met rijm en ritme; de details komen van buiten.
+Het thema is thuis in de stad. AI helpt met rijm en ritme. De details haal jij buiten op.
 
 ## Ingrediënten
 

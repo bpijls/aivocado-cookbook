@@ -6,7 +6,7 @@ titel: Wat zegt je week in foto's?
 
 Laat AI groepen zoeken in beschrijvingen van je eigen foto's.
 
-Het thema is **terugkijken**. Misschien zie je iets over je week dat je nog niet wist.
+Het thema is terugkijken.
 
 ## Ingrediënten
 

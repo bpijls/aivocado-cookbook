@@ -6,9 +6,9 @@ titel: Hoe druk wordt het op de ruilmarkt?
 
 Een studentenvereniging houdt elke week een ruilmarkt voor kleding. Voorspel hoeveel bezoekers er komen, en kijk wie het beter doet: jij of de AI.
 
-Het thema is **plannen met onzekerheid**.
+Het thema is plannen met onzekerheid.
 
-Voorspellen betekent: met voorbeelden van eerder schatten wat je nog niet weet.
+Voorspellen betekent met voorbeelden van eerder schatten wat je nog niet weet.
 
 ## Ingrediënten
 
@@ -63,7 +63,7 @@ Geef per week een getal en een marge, en leg in gewone taal uit hoe je eraan kom
 ??? question "Uitkomst: bekijk dit pas na je voorspelling"
     Week 9 had **66** bezoekers, week 10 had **37** en week 11 had **41**.
 
-    Week 11 was drukker dan je zou verwachten: er was die dag gratis koffie. Dat stond niet in de gegevens.
+    Week 11 was drukker dan je zou verwachten. Er was die dag gratis koffie. Dat stond niet in de gegevens.
 
 ## Variaties
 

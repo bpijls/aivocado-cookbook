@@ -6,7 +6,7 @@ titel: Muziek voor precies dit moment
 
 Stel een afspeellijst samen voor een heel specifiek moment.
 
-Het thema is **stemming**. Bijvoorbeeld: op de fiets in de regen, vlak voor een presentatie.
+Het thema is stemming. Denk aan op de fiets in de regen, vlak voor een presentatie.
 
 ## Ingrediënten
 

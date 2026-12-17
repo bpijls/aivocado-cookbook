@@ -6,7 +6,7 @@ titel: Een boek voor iemand die niet leest
 
 Vind een boek voor iemand die zegt niet van lezen te houden.
 
-Het thema is **verhalen**. AI verzint soms titels die niet bestaan, dus je controleert alles.
+Het thema is verhalen. AI verzint soms titels die niet bestaan. Controleer daarom elke titel.
 
 ## Ingrediënten
 

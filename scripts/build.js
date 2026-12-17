@@ -28,7 +28,7 @@ const renderMath = (tex, display) => katex.renderToString(tex, { displayMode: di
 
 const SUMMARY = 'Recepten om met AI zelf dingen te maken en te testen.';
 const INTRO =
-  'Hier vind je recepten om met AI zelf iets te maken en uit te proberen. Je hoeft niet te kunnen programmeren. Een recept is geen strakke opdracht: volg het, verander het en kijk wat er gebeurt.';
+  'Hier vind je recepten om met AI zelf iets te maken en uit te proberen. Je hoeft niet te kunnen programmeren. Volg een recept, verander het gerust en kijk wat er gebeurt.';
 
 // The page's ## headings, in order (a ## inside a code block does not count).
 function headings(body) {
@@ -190,7 +190,7 @@ ${c.recipes.length ? cards(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}
   );
   write('index.md', `# Maak iets met AI\n\n${INTRO}\n\n[Handleidingen](handleidingen/index.md)\n\n${recipeSections('##', (c) => `recepten/${c.id}/`)}\n`);
 
-  const manualsIntro = 'Zo richt je je werkplek in. Dit zijn geen recepten: je doet dit om aan de slag te kunnen.';
+  const manualsIntro = 'Zo richt je je werkplek in. Dit zijn geen recepten. Je doet dit om aan de slag te kunnen.';
   write(
     'handleidingen/index.html',
     page({

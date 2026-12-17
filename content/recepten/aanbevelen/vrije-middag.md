@@ -6,15 +6,15 @@ titel: Wat doen we met een vrije middag?
 
 Maak een adviseur die iemand helpt kiezen wat die met een vrije middag gaat doen. Test of de tips echt bij die persoon passen.
 
-Het thema is **vrije tijd**.
+Het thema is vrije tijd.
 
-Aanbevelen betekent: uit veel mogelijkheden kiezen wat bij iemand past.
+Aanbevelen betekent uit veel mogelijkheden kiezen wat bij iemand past.
 
 ## Ingrediënten
 
 - Een AI-assistent in de browser ([zo gebruik je die](../../handleidingen/ai-assistent.md))
 - Een testpersoon: een medestudent, vriend of familielid
-- Deze lijst met activiteiten (verzonnen; vervang gerust door plekken bij jou in de buurt):
+- Deze lijst met activiteiten (verzonnen, vervang ze gerust door plekken bij jou in de buurt):
 
 | Activiteit | Kosten | Binnen of buiten | Alleen of samen | Rustig of actief |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Kies alleen uit de lijst.
 [plak hier de tabel met activiteiten]
 ```
 
-2. Vraag je testpersoon: zou je dit echt doen? Geef elke tip een cijfer van 1 tot 5.
+2. Vraag je testpersoon of die dit echt zou doen. Geef elke tip een cijfer van 1 tot 5.
 3. Vraag de testpersoon wat er niet klopte, geef dat terug aan de AI en kijk of de nieuwe tips beter zijn.
 
 ## Variaties

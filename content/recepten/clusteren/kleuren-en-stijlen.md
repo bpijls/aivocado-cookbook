@@ -6,7 +6,7 @@ titel: Orde in je inspiratie
 
 Breng twintig dingen die je mooi vindt onder in stijlen.
 
-Het thema is **eigen stijl**. Zo vind je woorden voor wat je aanspreekt.
+Het thema is eigen stijl.
 
 ## Ingrediënten
 

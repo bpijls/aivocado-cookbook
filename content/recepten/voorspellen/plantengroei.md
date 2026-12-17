@@ -6,7 +6,7 @@ titel: Hoe hoog wordt de plant?
 
 Voorspel hoe een kiemplantje groeit en meet of het uitkomt.
 
-Het thema is **geduld**. Geen zin om te wachten? Gebruik de verzonnen metingen hieronder.
+Het thema is geduld. Geen zin om te wachten? Gebruik de verzonnen metingen hieronder.
 
 ## Ingrediënten
 

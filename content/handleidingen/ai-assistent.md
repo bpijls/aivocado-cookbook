@@ -3,7 +3,7 @@ titel: Een AI-assistent gebruiken
 volgorde: 1
 ---
 
-Een AI-assistent is een programma waar je in gewone taal mee praat. Je typt een vraag of opdracht (een **prompt**) en krijgt antwoord. Je hoeft niets te installeren: het werkt in de browser.
+Een AI-assistent is een programma waar je in gewone taal mee praat. Je typt een vraag of opdracht (een **prompt**) en krijgt antwoord. Je hoeft niets te installeren, want het werkt in de browser.
 
 !!! warning "Nog in te vullen"
     Welke assistent we in de minor gebruiken, waar je die vindt en hoe je inlogt, staat nog niet vast.

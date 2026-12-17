@@ -6,7 +6,7 @@ titel: Een spel voor in de wachtrij
 
 Bedenk een spelletje dat je zonder spullen kunt spelen terwijl je wacht.
 
-Het thema is **spelen**. De AI bedenkt regels, maar pas als je het speelt weet je of het werkt.
+Het thema is spelen. De AI bedenkt de regels. Of ze werken, merk je als je het speelt.
 
 ## Ingrediënten
 

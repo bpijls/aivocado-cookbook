@@ -6,7 +6,7 @@ titel: Vraag, klacht of compliment?
 
 Laat AI berichten aan een sportschool sorteren en zoek de twijfelgevallen.
 
-Het thema is **goed luisteren**. De berichten zijn verzonnen.
+Het thema is goed luisteren. De berichten zijn verzonnen.
 
 ## Ingrediënten
 
