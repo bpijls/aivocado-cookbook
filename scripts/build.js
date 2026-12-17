@@ -170,6 +170,9 @@ ${html}</div>
 <h1>Maak iets met AI</h1>
 <p>${INTRO}</p>
 <p><a class="button" href="handleidingen/index.html">Nieuw hier? Begin bij de handleidingen</a></p>
+<nav class="jump" aria-label="Soorten recepten">
+${categories.map((c) => `<a href="#${c.id}">${c.name}</a>`).join('\n')}
+</nav>
 </section>
 <section id="recepten">
 <h2>Recepten</h2>
