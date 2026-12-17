@@ -23,7 +23,7 @@ Het thema is geduld. Geen zin om te wachten? Gebruik de verzonnen metingen hiero
 2. Vraag het de AI.
 
 ```prompt
-Een plantje was op dag 2, 4, 6, 8 en 10 respectievelijk 0,5 - 1,4 - 2,9 - 4,6 - 6,0 cm hoog.
+Een plantje was op dag 2, 4, 6, 8 en 10 respectievelijk 0,5 en 1,4 en 2,9 en 4,6 en 6,0 cm hoog.
 Hoe hoog is het op dag 14, dag 20 en dag 100? Geef een marge en zeg bij welke voorspelling je het minst zeker bent.
 ```
 
