@@ -9,7 +9,7 @@ import { parse as parseYaml } from 'yaml';
 import { createMd, splitFrontMatter } from '../src/markdown.js';
 import { figure } from '../src/figures.js';
 import { parseScaffold } from '../src/scaffold.js';
-import { copyPage, esc, hand, page, titles } from '../src/template.js';
+import { copyPage, esc, grid, page, titles } from '../src/template.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -205,7 +205,7 @@ ${figure(c.id)}
 <h3>${c.name}</h3>
 <p>${c.text}</p>
 </div>
-${c.recipes.length ? hand(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` })), figure(c.id)) : '<p class="empty">Nog geen recepten.</p>'}
+${c.recipes.length ? grid(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` }))) : '<p class="empty">Nog geen recepten.</p>'}
 </section>`,
   )
   .join('\n')}

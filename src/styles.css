@@ -142,34 +142,14 @@ button:hover { background: var(--field); color: var(--on-field); }
 .prompt .choice input { width: 18px; height: 18px; margin: 4px 0 0; flex: none; }
 .prompt .choice small { display: block; color: var(--fg-muted); font-size: .9rem; }
 
-/* ── Hands of cards ── */
-/* Every card sits at the same spot and turns around a point below it, which makes the fan. Each link
-   has two layers: .hit stays put (it is what the pointer finds, so moving along the fan walks through
-   the cards one by one) and .card is what you see, which lifts and straightens above the others.
-   The <li> must not get a transform or z-index, or the lifted card could not rise above its neighbours. */
-.hand { --w: 190px; --h: 270px; --step: min(12deg, calc(60deg / var(--count))); --lift: 40px; list-style: none; margin: 0; padding: 0; position: relative; width: 100%; height: calc(var(--h) + var(--lift) + 80px); }
-.hand li { --a: calc(var(--n) * var(--step)); position: absolute; top: calc(var(--lift) + 16px); left: calc(50% - var(--w) / 2); width: var(--w); height: var(--h); pointer-events: none; }
-.hand a { color: var(--fg); text-decoration: none; outline: none; }
-.hand .hit, .hand .card { position: absolute; inset: 0; display: block; border-radius: 16px; }
-.hand .hit { pointer-events: auto; cursor: pointer; transform-origin: 50% 200%; transform: rotate(var(--a)); }
-/* The same turn around the same point, written so that it can ease into an upright card. */
-.hand .card { pointer-events: none; transform-origin: 50% 200%; transform: rotate(var(--a)); background: var(--bg); border: 2px solid var(--field); box-shadow: -3px 0 14px rgb(28 26 58 / .16); }
-.hand li:hover .card, .hand a:focus-visible .card, .hand li.open .card { z-index: 1; transform: translate(calc(sin(var(--a)) * var(--h) * 1.5), calc((1 - cos(var(--a))) * var(--h) * 1.5 + var(--h) * .12 - var(--lift))) scale(1.08); background: var(--accent-soft); }
-.hand a:focus-visible .card { outline: 3px solid var(--field); outline-offset: 3px; }
-.hand .back, .hand .face { position: absolute; inset: 8px; display: flex; flex-direction: column; overflow: hidden; }
-.hand .back { justify-content: center; align-items: center; border: 1px solid color-mix(in srgb, var(--field) 40%, transparent); border-radius: 10px; }
-.hand .back .figure { width: 82%; }
-.hand .face { padding: 6px 8px; opacity: 0; }
-.hand li:hover .face, .hand a:focus-visible .face, .hand li.open .face { opacity: 1; }
-.hand li:hover .back, .hand a:focus-visible .back, .hand li.open .back { opacity: 0; }
-.hand h4 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 700; }
-.hand p { margin: 0; font-size: .92rem; line-height: 1.4; color: var(--fg-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-@media (max-width: 760px) {
-  .hand { --w: 128px; --h: 200px; --step: min(7deg, calc(35deg / var(--count))); --lift: 30px; }
-  .hand h4 { font-size: 1rem; }
-  .hand p { font-size: .8rem; -webkit-line-clamp: 5; }
-}
+/* ── Recipe cards ── */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; align-content: start; }
+.grid a { display: flex; flex-direction: column; aspect-ratio: 3 / 2; height: 100%; width: 100%; overflow: hidden; padding: 14px 16px; color: var(--fg); text-decoration: none; background: var(--bg); border: 2px solid var(--field); border-radius: 16px; }
+.grid h4 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; }
+.grid p { margin: 0; font-size: .9rem; line-height: 1.4; color: var(--fg-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; opacity: 0; }
+.grid a:hover, .grid a:focus-visible, .grid li.open a { background: var(--accent-soft); box-shadow: 0 8px 18px rgb(28 26 58 / .16); transform: translateY(-4px); }
+.grid a:hover p, .grid a:focus-visible p, .grid li.open p { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .hand .card { transition: transform .22s cubic-bezier(.3, .7, .3, 1); }
-  .hand .face, .hand .back { transition: opacity .18s; }
+  .grid a { transition: transform .18s, box-shadow .18s, background-color .18s; }
+  .grid p { transition: opacity .18s; }
 }

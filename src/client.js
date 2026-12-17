@@ -1,4 +1,4 @@
-// The only JavaScript on the site: the copy buttons, hands of cards, prompt scaffolds, the home page's moving dots and, on pages with
+// The only JavaScript on the site: the copy buttons, recipe cards, prompt scaffolds, the home page's moving dots and, on pages with
 // one, Mermaid diagrams.
 // Every page reads completely without it.
 
@@ -20,31 +20,29 @@ async function copy(button, write) {
   }
 }
 
-// The home page's hands of cards: another order on every visit, and never the same card on top (the
-// rightmost) twice in a row.
-for (const list of document.querySelectorAll('.hand')) {
+// The home page's cards: another order on every visit, and never the same card first twice in a row.
+for (const list of document.querySelectorAll('.grid')) {
   const cards = [...list.children];
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
   }
-  const key = `top:${list.closest('.category').id}`;
+  const key = `first:${list.closest('.category').id}`;
   const href = (card) => card.querySelector('a').getAttribute('href');
   try {
-    if (cards.length > 1 && href(cards.at(-1)) === sessionStorage.getItem(key)) cards.unshift(cards.pop());
-    sessionStorage.setItem(key, href(cards.at(-1)));
+    if (cards.length > 1 && href(cards[0]) === sessionStorage.getItem(key)) cards.push(cards.shift());
+    sessionStorage.setItem(key, href(cards[0]));
   } catch {
     // No storage (blocked): the shuffle alone will do.
   }
-  cards.forEach((card, i) => card.style.setProperty('--n', i - (cards.length - 1) / 2));
   list.append(...cards);
 }
 
-// Without a pointer to hover with, the first tap on a card shows its text and the second opens it.
+// Without a pointer to hover with, the first tap on a card shows its description and the second opens it.
 if (matchMedia('(hover: none)').matches) {
   document.addEventListener('click', (e) => {
-    const card = e.target.closest('.hand li');
-    for (const open of document.querySelectorAll('.hand li.open')) if (open !== card) open.classList.remove('open');
+    const card = e.target.closest('.grid li');
+    for (const open of document.querySelectorAll('.grid li.open')) if (open !== card) open.classList.remove('open');
     if (card && !card.classList.contains('open')) {
       e.preventDefault();
       card.classList.add('open');
