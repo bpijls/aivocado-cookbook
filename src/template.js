@@ -46,6 +46,9 @@ export const copyPage = (markdownHref) => `<p class="page-tools">
 export const titles = (items, h) =>
   `<ul class="titles">\n${items.map((i) => `<li><a href="${i.href}"><h${h}>${esc(i.title)}</h${h}><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;
 
-// A field's recipes as overlapping cards: the last one lies on top. client.js shuffles them.
-export const stack = (items) =>
-  `<ul class="stack">\n${items.map((i) => `<li><a href="${i.href}"><h4>${esc(i.title)}</h4><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;
+// A field's recipes held like a hand of cards: each shows `back` until pointed at. --n is the card's
+// place from the middle of the fan; client.js shuffles the cards and numbers them again.
+export const hand = (items, back) =>
+  `<ul class="hand" style="--count:${items.length}">\n${items
+    .map((i, n) => `<li style="--n:${n - (items.length - 1) / 2}"><a href="${i.href}"><span class="hit"></span><span class="card"><span class="back">${back}</span><span class="face"><h4>${esc(i.title)}</h4><p>${esc(i.summary)}</p></span></span></a></li>`)
+    .join('\n')}\n</ul>`;

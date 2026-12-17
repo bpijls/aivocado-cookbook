@@ -1,4 +1,4 @@
-// The only JavaScript on the site: the copy buttons, card stacks, prompt scaffolds, the home page's moving dots and, on pages with
+// The only JavaScript on the site: the copy buttons, hands of cards, prompt scaffolds, the home page's moving dots and, on pages with
 // one, Mermaid diagrams.
 // Every page reads completely without it.
 
@@ -20,9 +20,9 @@ async function copy(button, write) {
   }
 }
 
-// The home page's card stacks: another order on every visit, and never the same card on top twice
-// in a row.
-for (const list of document.querySelectorAll('.stack')) {
+// The home page's hands of cards: another order on every visit, and never the same card on top (the
+// rightmost) twice in a row.
+for (const list of document.querySelectorAll('.hand')) {
   const cards = [...list.children];
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -36,7 +36,20 @@ for (const list of document.querySelectorAll('.stack')) {
   } catch {
     // No storage (blocked): the shuffle alone will do.
   }
+  cards.forEach((card, i) => card.style.setProperty('--n', i - (cards.length - 1) / 2));
   list.append(...cards);
+}
+
+// Without a pointer to hover with, the first tap on a card shows its text and the second opens it.
+if (matchMedia('(hover: none)').matches) {
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.hand li');
+    for (const open of document.querySelectorAll('.hand li.open')) if (open !== card) open.classList.remove('open');
+    if (card && !card.classList.contains('open')) {
+      e.preventDefault();
+      card.classList.add('open');
+    }
+  });
 }
 
 // Prompt scaffolds: the controls fill in the prompt below them, which is what "Kopieer" takes.
