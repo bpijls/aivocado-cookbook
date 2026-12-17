@@ -48,6 +48,7 @@ scripts/build.js                   read, check, render, write dist/; CATEGORIES 
 src/markdown.js                    renderer copied from Noted (hva/edu-apps/noted)
 src/markdown.css                   its styles, copied from Noted
 src/template.js                    HTML layout, header, footer, cards
+src/figures.js                     the dot figure of each field (home, recipe header)
 src/styles.css                     colour tokens (light/dark) and site layout
 src/client.js                      copy buttons, Mermaid
 ```

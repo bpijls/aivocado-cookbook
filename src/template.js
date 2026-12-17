@@ -3,7 +3,7 @@
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export function page({ root, title, description, markdownHref, content, math }) {
+export function page({ root, title, description, markdownHref, content, math, field }) {
   return `<!doctype html>
 <html lang="nl">
 <head>
@@ -17,10 +17,10 @@ ${math ? `<link rel="stylesheet" href="${root}assets/katex/katex.min.css">\n` : 
 <link rel="stylesheet" href="${root}assets/markdown.css">
 <script type="module" src="${root}assets/client.js"></script>
 </head>
-<body>
+<body${field ? ` data-field="${field}"` : ''}>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="site">
-<a class="brand" href="${root}index.html">Cookbook</a>
+<a class="brand" href="${root}index.html"><img src="${root}assets/icon.svg" alt="" width="28" height="28">Cookbook</a>
 <nav>
 <a href="${root}index.html#recepten">Recepten</a>
 <a href="${root}handleidingen/index.html">Handleidingen</a>
@@ -43,5 +43,5 @@ export const copyPage = (markdownHref) => `<p class="page-tools">
 <a href="${markdownHref}">Bekijk als Markdown</a>
 </p>`;
 
-export const cards = (items, h) =>
-  `<ul class="cards">\n${items.map((i) => `<li><a href="${i.href}"><h${h}>${esc(i.title)}</h${h}><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;
+export const titles = (items, h) =>
+  `<ul class="titles">\n${items.map((i) => `<li><a href="${i.href}"><h${h}>${esc(i.title)}</h${h}><p>${esc(i.summary)}</p></a></li>`).join('\n')}\n</ul>`;

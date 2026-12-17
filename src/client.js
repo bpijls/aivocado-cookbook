@@ -1,4 +1,5 @@
-// The only JavaScript on the site: the copy buttons and, on pages with one, Mermaid diagrams.
+// The only JavaScript on the site: the copy buttons, the home page's moving dots and, on pages with
+// one, Mermaid diagrams.
 // Every page reads completely without it.
 
 function say(button, text) {
@@ -34,6 +35,31 @@ for (const button of document.querySelectorAll('.copy-md')) {
       return navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]);
     }),
   );
+}
+
+// The home page's dots: they settle into groups once, then follow the field you point at.
+const stage = document.querySelector('#stage');
+if (stage) {
+  const figures = JSON.parse(stage.dataset.figures);
+  const dots = stage.querySelectorAll('.dot');
+  const show = (id) => {
+    stage.dataset.field = id;
+    figures[id].forEach((d, i) => {
+      Object.assign(dots[i].style, { cx: `${d.x}px`, cy: `${d.y}px`, r: `${d.r}px`, opacity: d.o });
+      dots[i].classList.toggle('hollow', d.hollow);
+    });
+    stage.querySelectorAll('.extra').forEach((g) => g.classList.toggle('on', g.dataset.for === id));
+  };
+  let chosen = false;
+  for (const link of document.querySelectorAll('.jump a')) {
+    for (const event of ['pointerenter', 'focus']) {
+      link.addEventListener(event, () => {
+        chosen = true;
+        show(link.dataset.field);
+      });
+    }
+  }
+  setTimeout(() => chosen || show('clusteren'), 600);
 }
 
 if (document.querySelector('pre.mermaid')) {

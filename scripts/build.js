@@ -7,7 +7,8 @@ import hljs from 'highlight.js/lib/common';
 import katex from 'katex';
 import { parse as parseYaml } from 'yaml';
 import { createMd, splitFrontMatter } from '../src/markdown.js';
-import { cards, copyPage, esc, page } from '../src/template.js';
+import { figure } from '../src/figures.js';
+import { copyPage, esc, page, titles } from '../src/template.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -123,7 +124,7 @@ export function build({ contentDir = path.join(ROOT, 'content'), outDir = path.j
   }
 
   // One content page: dist/<dir>/<slug>.html + .md. → its Markdown.
-  const article = (p, dir, label) => {
+  const article = (p, dir, label, category) => {
     const root = '../'.repeat(dir.split('/').length);
     const html = md.render(p.body, { renderMath });
     const math = html.includes('class="katex');
@@ -136,15 +137,23 @@ export function build({ contentDir = path.join(ROOT, 'content'), outDir = path.j
       page({
         root,
         math,
+        field: category?.id,
         title: `${p.title} · Cookbook`,
         description: p.summary,
         markdownHref: `${p.slug}.md`,
         content: `<article>
-<p class="label">${esc(label)}</p>
+<header class="band">
+<div class="column">
+<p class="crumb">${category ? `<a href="${root}index.html#${category.id}">Recept in ${category.name}</a>` : '<a href="index.html">Handleiding</a>'}</p>
 <h1>${esc(p.title)}</h1>
+</div>
+${category ? figure(category.id) : ''}
+</header>
+<div class="column">
 ${copyPage(`${p.slug}.md`)}
 <div class="md-body">
 ${html}</div>
+</div>
 </article>`,
       }),
     );
@@ -152,7 +161,7 @@ ${html}</div>
   };
 
   const full = [];
-  for (const c of categories) for (const r of c.recipes) full.push(article(r, `recepten/${c.id}`, `Recept · ${c.name}`));
+  for (const c of categories) for (const r of c.recipes) full.push(article(r, `recepten/${c.id}`, `Recept · ${c.name}`, c));
   for (const m of manuals) full.push(article(m, 'handleidingen', 'Handleiding'));
 
   const mdList = (items, dir) => items.map((i) => `- [${i.title}](${dir}${i.slug}.md): ${i.summary}`).join('\n');
@@ -166,22 +175,28 @@ ${html}</div>
       title: 'Cookbook · AI Voor Creatieve Denkers en Ontwerpers',
       description: SUMMARY,
       markdownHref: 'index.md',
-      content: `<section class="intro">
+      content: `<section class="hero">
+<div>
 <h1>Maak iets met AI</h1>
 <p>${INTRO}</p>
-<p><a class="button" href="handleidingen/index.html">Nieuw hier? Begin bij de handleidingen</a></p>
+<p><a href="handleidingen/index.html">Nieuw hier? Begin bij de handleidingen</a></p>
+</div>
+${figure('los', { stage: true })}
 <nav class="jump" aria-label="Soorten recepten">
-${categories.map((c) => `<a href="#${c.id}">${c.name}</a>`).join('\n')}
+${categories.map((c) => `<a href="#${c.id}" data-field="${c.id}">${c.name}</a>`).join('\n')}
 </nav>
 </section>
 <section id="recepten">
-<h2>Recepten</h2>
+<h2 class="hidden-title">Recepten</h2>
 ${categories
   .map(
-    (c) => `<section class="category" id="${c.id}">
+    (c) => `<section class="category" id="${c.id}" data-field="${c.id}">
+<div class="about">
+${figure(c.id)}
 <h3>${c.name}</h3>
 <p>${c.text}</p>
-${c.recipes.length ? cards(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` })), 4) : '<p class="empty">Nog geen recepten.</p>'}
+</div>
+${c.recipes.length ? titles(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}/${r.slug}.html` })), 4) : '<p class="empty">Nog geen recepten.</p>'}
 </section>`,
   )
   .join('\n')}
@@ -198,9 +213,11 @@ ${c.recipes.length ? cards(c.recipes.map((r) => ({ ...r, href: `recepten/${c.id}
       title: 'Handleidingen · Cookbook',
       description: manualsIntro,
       markdownHref: 'index.md',
-      content: `<h1>Handleidingen</h1>
+      content: `<div class="column page">
+<h1>Handleidingen</h1>
 <p>${manualsIntro}</p>
-${cards(manuals.map((m) => ({ ...m, href: `${m.slug}.html` })), 2)}`,
+${titles(manuals.map((m) => ({ ...m, href: `${m.slug}.html` })), 2)}
+</div>`,
     }),
   );
   write('handleidingen/index.md', `# Handleidingen\n\n${manualsIntro}\n\n${mdList(manuals, '')}\n`);
@@ -222,10 +239,18 @@ ${recipeSections('## Recepten:', (c) => url(`recepten/${c.id}/`))}
   );
   write('llms-full.txt', `${full.join('\n---\n\n')}`);
 
-  // Assets
+  // Assets (the fonts are served from the site itself: no requests to other servers)
   const assets = path.join(outDir, 'assets');
   mkdirSync(assets, { recursive: true });
   for (const f of ['client.js', 'styles.css', 'markdown.css', 'icon.svg']) cpSync(path.join(ROOT, 'src', f), path.join(assets, f));
+  mkdirSync(path.join(assets, 'fonts'), { recursive: true });
+  for (const family of ['bricolage-grotesque', 'atkinson-hyperlegible-next']) {
+    const files = path.join(path.dirname(require.resolve(`@fontsource-variable/${family}/package.json`)), 'files');
+    for (const set of ['latin', 'latin-ext']) {
+      const name = `${family}-${set}-wght-normal.woff2`;
+      cpSync(path.join(files, name), path.join(assets, 'fonts', name));
+    }
+  }
   const packageDist = (name) => path.join(path.dirname(require.resolve(`${name}/package.json`)), 'dist');
   if (usesMath) {
     const from = packageDist('katex');
