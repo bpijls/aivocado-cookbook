@@ -1,0 +1,53 @@
+/* Markdown styles, copied from Noted's styles.css. Colour tokens are defined in styles.css. */
+.md-body { line-height: 1.6; overflow-wrap: break-word; }
+.md-body > :first-child { margin-top: 0; }
+.md-body h1, .md-body h2, .md-body h3, .md-body h4 { margin: 1.2em 0 .4em; line-height: 1.25; }
+/* The base makes h4 a muted uppercase label; in a note it is a heading. */
+.md-body h4 { font-size: 1em; text-transform: none; letter-spacing: 0; color: inherit; }
+.md-body h1 { font-size: 1.7em; } .md-body h2 { font-size: 1.35em; border-bottom: 1px solid var(--border); padding-bottom: .2em; } .md-body h3 { font-size: 1.15em; }
+.md-body p, .md-body ul, .md-body ol, .md-body pre, .md-body table, .md-body blockquote { margin: 0 0 .8em; }
+.md-body ul, .md-body ol { padding-left: 1.6em; }
+.md-body li.task-item { list-style: none; margin-left: -1.3em; }
+.md-body input.task { width: 16px; height: 16px; margin: 0 6px 0 0; vertical-align: -2px; cursor: pointer; accent-color: var(--accent); }
+.md-body img { max-width: 100%; height: auto; border-radius: 6px; }
+.md-body a { word-break: break-word; }
+.md-body code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+.md-body pre { background: var(--pre-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow: auto; }
+.md-body pre code { background: none; padding: 0; font-size: 13px; line-height: 1.5; }
+.md-body blockquote { border-left: 4px solid var(--border-strong); padding: 2px 0 2px 12px; color: var(--fg-muted); }
+.md-body table { border-collapse: collapse; display: block; overflow-x: auto; }
+.md-body th, .md-body td { border: 1px solid var(--border); padding: 5px 10px; text-align: left; }
+.md-body th { background: var(--pre-bg); color: inherit; font-size: inherit; } /* the base mutes th */
+.md-body hr { border: 0; border-top: 1px solid var(--border); margin: 1.2em 0; }
+/* highlight.js: the GitHub colours, light and dark, from the tokens above. */
+.hljs-doctag, .hljs-keyword, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-variable.language_ { color: var(--hl-keyword); }
+.hljs-title, .hljs-title.class_, .hljs-title.function_ { color: var(--hl-title); }
+.hljs-attr, .hljs-attribute, .hljs-literal, .hljs-meta, .hljs-number, .hljs-operator, .hljs-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id, .hljs-section { color: var(--hl-attr); }
+.hljs-regexp, .hljs-string, .hljs-meta .hljs-string { color: var(--hl-string); }
+.hljs-built_in, .hljs-symbol { color: var(--hl-built); }
+.hljs-comment, .hljs-code, .hljs-formula { color: var(--hl-comment); }
+.hljs-name, .hljs-quote, .hljs-selector-tag, .hljs-selector-pseudo { color: var(--hl-name); }
+.hljs-section, .hljs-strong { font-weight: 700; }
+.hljs-bullet { color: var(--hl-bullet); }
+.hljs-emphasis { font-style: italic; }
+.hljs-addition { color: var(--hl-add); background: var(--hl-add-bg); }
+.hljs-deletion { color: var(--hl-del); background: var(--hl-del-bg); }
+.md-body .math-block { overflow-x: auto; overflow-y: hidden; margin: 0 0 .8em; }
+.md-body .mermaid { display: flex; justify-content: center; margin: 0 0 .8em; overflow-x: auto; }
+.md-body .mermaid svg { max-width: 100%; height: auto; }
+.md-body pre.mermaid.pending { opacity: .5; display: block; }
+.md-body pre.mermaid-error { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-line); white-space: pre-wrap; font-size: 12px; }
+
+.md-body .admonition { --c: #3b5bdb; margin: 0 0 .9em; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-left: 4px solid var(--c); border-radius: 6px; background: color-mix(in srgb, var(--c) 6%, var(--surface)); padding: 0 12px 2px; }
+.md-body .admonition > :last-child { margin-bottom: 8px; }
+.md-body .admonition-title { margin: 0 -12px 8px; padding: 6px 12px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+.md-body details.admonition > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+.md-body details.admonition > summary::-webkit-details-marker { display: none; }
+.md-body details.admonition > summary::after { content: '›'; margin-left: auto; font-size: 1.3em; line-height: 1; transition: rotate .15s; }
+.md-body details.admonition[open] > summary::after { rotate: 90deg; }
+.md-body details.admonition:not([open]) { padding-bottom: 0; }
+.md-body details.admonition:not([open]) > summary { margin-bottom: 0; }
+.adm-abstract { --c: #1098ad !important; } .adm-info { --c: #1c7ed6 !important; } .adm-tip { --c: #0ca678 !important; }
+.adm-success { --c: #2f9e44 !important; } .adm-question { --c: #74b816 !important; } .adm-warning { --c: #f08c00 !important; }
+.adm-failure { --c: #e03131 !important; } .adm-danger { --c: #c92a2a !important; } .adm-bug { --c: #d6336c !important; }
+.adm-example { --c: #7048e8 !important; } .adm-quote { --c: #868e96 !important; }

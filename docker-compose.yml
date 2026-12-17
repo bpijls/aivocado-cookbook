@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL}
+    env_file: .env
+    restart: unless-stopped
+    # ports:
+    #   - "${HOST_PORT:-8000}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [default, caddy_proxy]
+    labels:
+      caddy: ${APP_DOMAIN}
+      caddy.reverse_proxy: "{{upstreams 80}}"
+      caddy_docker_network: ${CADDY_NETWORK}
+
+networks:
+  caddy_proxy:
+    external: true
+    name: ${CADDY_NETWORK}
