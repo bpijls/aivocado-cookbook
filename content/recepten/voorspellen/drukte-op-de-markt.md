@@ -4,7 +4,9 @@ titel: Hoe druk wordt het op de ruilmarkt?
 
 ## Introductie
 
-Een studentenvereniging houdt elke week een ruilmarkt voor kleding. Voorspel hoeveel bezoekers er komen, en kijk wie het beter doet: jij of de AI. Het thema is **plannen met onzekerheid**.
+Een studentenvereniging houdt elke week een ruilmarkt voor kleding. Voorspel hoeveel bezoekers er komen, en kijk wie het beter doet: jij of de AI.
+
+Het thema is **plannen met onzekerheid**.
 
 Voorspellen betekent: met voorbeelden van eerder schatten wat je nog niet weet.
 

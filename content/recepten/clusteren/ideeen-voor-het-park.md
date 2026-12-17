@@ -4,7 +4,9 @@ titel: Orde in de ideeën voor een park
 
 ## Introductie
 
-Buurtbewoners mochten roepen wat ze in een nieuw park willen. Het resultaat is een rommelige lijst. Laat AI er groepen in zoeken en maak daar een overzicht van. Het thema is **de stad samen inrichten**.
+Buurtbewoners mochten roepen wat ze in een nieuw park willen. Het resultaat is een rommelige lijst. Laat AI er groepen in zoeken en maak daar een overzicht van.
+
+Het thema is **de stad samen inrichten**.
 
 Clusteren betekent: dingen die op elkaar lijken bij elkaar zetten, **zonder** dat je de groepen vooraf kiest.
 

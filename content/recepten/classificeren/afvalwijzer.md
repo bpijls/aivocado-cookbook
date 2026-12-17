@@ -4,7 +4,9 @@ titel: Een afvalwijzer voor lastige dingen
 
 ## Introductie
 
-Waar gooi je een pizzadoos met kaasresten in? Maak een afvalwijzer die dingen indeelt in bakken, en ontdek waar hij de fout in gaat. Het thema is **duurzaamheid**.
+Waar gooi je een pizzadoos met kaasresten in? Maak een afvalwijzer die dingen indeelt in bakken, en ontdek waar hij de fout in gaat.
+
+Het thema is **duurzaamheid**.
 
 Classificeren betekent: iets in een groep stoppen die je vooraf hebt gekozen.
 

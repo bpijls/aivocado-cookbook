@@ -4,7 +4,9 @@ titel: Wat doen we met een vrije middag?
 
 ## Introductie
 
-Maak een adviseur die iemand helpt kiezen wat die met een vrije middag gaat doen. Test of de tips echt bij die persoon passen. Het thema is **vrije tijd**.
+Maak een adviseur die iemand helpt kiezen wat die met een vrije middag gaat doen. Test of de tips echt bij die persoon passen.
+
+Het thema is **vrije tijd**.
 
 Aanbevelen betekent: uit veel mogelijkheden kiezen wat bij iemand past.
 
