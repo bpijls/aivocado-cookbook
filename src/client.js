@@ -1,4 +1,4 @@
-// The only JavaScript on the site: the copy buttons, prompt scaffolds, the home page's moving dots and, on pages with
+// The only JavaScript on the site: the copy buttons, card stacks, prompt scaffolds, the home page's moving dots and, on pages with
 // one, Mermaid diagrams.
 // Every page reads completely without it.
 
@@ -18,6 +18,25 @@ async function copy(button, write) {
   } catch {
     say(button, 'Kopiëren mislukt');
   }
+}
+
+// The home page's card stacks: another order on every visit, and never the same card on top twice
+// in a row.
+for (const list of document.querySelectorAll('.stack')) {
+  const cards = [...list.children];
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  const key = `top:${list.closest('.category').id}`;
+  const href = (card) => card.querySelector('a').getAttribute('href');
+  try {
+    if (cards.length > 1 && href(cards.at(-1)) === sessionStorage.getItem(key)) cards.unshift(cards.pop());
+    sessionStorage.setItem(key, href(cards.at(-1)));
+  } catch {
+    // No storage (blocked): the shuffle alone will do.
+  }
+  list.append(...cards);
 }
 
 // Prompt scaffolds: the controls fill in the prompt below them, which is what "Kopieer" takes.

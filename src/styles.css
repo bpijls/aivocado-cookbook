@@ -141,3 +141,18 @@ button:hover { background: var(--field); color: var(--on-field); }
 .prompt .choice { display: flex; gap: 8px; align-items: flex-start; font-size: 1rem; cursor: pointer; }
 .prompt .choice input { width: 18px; height: 18px; margin: 4px 0 0; flex: none; }
 .prompt .choice small { display: block; color: var(--fg-muted); font-size: .9rem; }
+
+/* ── Card stacks ── */
+/* Each card shows a strip of --strip; the last one lies on top, in full. A card lifts by less than a
+   strip, so the card above it can still be pointed at. */
+.stack { --strip: 92px; --lift: 36px; --card: 170px; list-style: none; margin: 0; padding: var(--lift) 0 calc(var(--card) - var(--strip)); width: 100%; max-width: 520px; }
+.stack li { height: var(--strip); }
+.stack a { position: relative; display: block; height: var(--card); overflow: hidden; padding: 16px 20px; color: var(--fg); text-decoration: none; background: var(--bg); border: 2px solid var(--field); border-radius: 18px; box-shadow: 0 -4px 14px rgb(28 26 58 / .14); }
+.stack li:hover a, .stack a:focus-visible { transform: translateY(calc(-1 * var(--lift))); background: var(--accent-soft); }
+.stack li:last-child a { background: var(--accent-soft); }
+.stack h4 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.stack p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--fg-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .stack a { transition: transform .22s cubic-bezier(.3, .7, .3, 1); }
+}
+@media (max-width: 760px) { .stack { --strip: 104px; --lift: 36px; } }
